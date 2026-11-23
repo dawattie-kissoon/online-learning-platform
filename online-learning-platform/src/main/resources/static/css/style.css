@@ -1,0 +1,376 @@
+
+@import url('https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css');
+
+/* GENERAL */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f7fb;
+    color: #333;
+    overflow-x: hidden;
+}
+
+/* TOP NAVIGATION */
+.top-navbar {
+    height: 70px;
+    background-color: white;
+    border-bottom: 1px solid #e5e7eb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.logo h2 {
+    color: #2563a6;
+    font-size: 21px;
+}
+
+.navbar-right {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.navbar-right input {
+    padding: 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    width: 240px;
+    margin: 0;
+}
+
+.profile {
+    font-weight: bold;
+    color: #444;
+}
+
+/* SIDEBAR */
+.sidebar {
+    width: 230px;
+    background-color: white;
+    border-right: 1px solid #e5e7eb;
+    position: fixed;
+    top: 70px;
+    bottom: 0;
+    left: 0;
+    padding: 25px 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    z-index: 90;
+    transition: width 0.3s ease;
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding: 0 10px;
+}
+
+.sidebar-toggle {
+    background-color: #2563a6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 8px 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.sidebar-toggle:hover {
+    background-color: #1d4f85;
+}
+
+.sidebar-title {
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+    color: #555;
+    padding: 13px 15px;
+    border-radius: 6px;
+    font-size: 15px;
+    white-space: nowrap;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+    background-color: #e8f1fc;
+    color: #2563a6;
+}
+
+.nav-icon {
+    min-width: 22px;
+    text-align: center;
+    font-size: 19px;
+}
+
+.nav-label {
+    white-space: nowrap;
+}
+
+/* COLLAPSED SIDEBAR */
+body.sidebar-collapsed .sidebar {
+    width: 75px;
+}
+
+body.sidebar-collapsed .sidebar-title,
+body.sidebar-collapsed .nav-label {
+    display: none;
+}
+
+body.sidebar-collapsed .sidebar-header {
+    justify-content: center;
+    padding: 0;
+}
+
+body.sidebar-collapsed .sidebar .nav-link {
+    justify-content: center;
+    padding: 13px 8px;
+}
+
+/* MAIN CONTENT */
+.main-content {
+    margin-left: 230px;
+    width: calc(100% - 230px);
+    max-width: none;
+    padding: 105px 30px 30px;
+    min-width: 0;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+body.sidebar-collapsed .main-content {
+    margin-left: 75px;
+    width: calc(100% - 75px);
+}
+
+/* WELCOME BANNER */
+.welcome-banner {
+    background-color: #e8f1fc;
+    padding: 25px 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+.welcome-banner h1 {
+    color: #26374a;
+    margin-bottom: 8px;
+}
+
+.welcome-banner p {
+    color: #555;
+}
+
+/* DASHBOARD COLUMNS */
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 25px;
+    align-items: start;
+    min-width: 0;
+}
+
+.dashboard-left,
+.dashboard-right {
+    min-width: 0;
+}
+
+.dashboard-section {
+    background-color: white;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 22px;
+    margin-bottom: 20px;
+}
+
+.dashboard-section h2 {
+    color: #26374a;
+    font-size: 19px;
+    margin-bottom: 18px;
+}
+
+/* CALENDAR */
+.calendar-card {
+    min-height: 280px;
+    min-width: 0;
+    max-width: 100%;
+    width: 100%;
+    overflow: hidden;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, minmax(0, 1fr));
+    width: 100%;
+    min-width: 0;
+}
+
+.calendar-grid > * {
+    min-width: 0;
+}
+
+/* COURSE CARDS */
+.course-card {
+    background-color: #f9fbff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.course-card h3 {
+    color: #2563a6;
+    margin-bottom: 10px;
+}
+
+/* BUTTONS */
+button {
+    background-color: #2563a6;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1d4f85;
+}
+
+.quick-link-button {
+    display: inline-block;
+    background-color: #2563a6;
+    color: white;
+    padding: 12px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    margin-top: 10px;
+}
+
+.quick-link-button:hover {
+    background-color: #1d4f85;
+    color: white;
+}
+
+/* FORMS */
+input,
+textarea,
+select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    margin: 8px 0 15px;
+    width: 100%;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+}
+
+/* CANCEL BUTTON */
+.cancel-button {
+    display: inline-block;
+    background-color: #e5e7eb;
+    color: #333;
+    padding: 10px 18px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-left: 10px;
+}
+
+.cancel-button:hover {
+    background-color: #d1d5db;
+    color: #333;
+}
+
+/* TABLET AND SMALLER SCREENS */
+@media (max-width: 900px) {
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+    .top-navbar {
+        padding: 0 15px;
+    }
+
+    .navbar-right {
+        gap: 10px;
+    }
+
+    .navbar-right input {
+        width: 130px;
+    }
+
+    .logo h2 {
+        font-size: 18px;
+    }
+
+    .main-content {
+        padding: 100px 15px 20px;
+    }
+
+    .dashboard-section {
+        padding: 16px;
+    }
+}
+
+/* SMALL MOBILE */
+@media (max-width: 500px) {
+    .navbar-right input {
+        width: 100px;
+    }
+
+    .navbar-right {
+        gap: 8px;
+    }
+
+    .logo h2 {
+        font-size: 15px;
+    }
+
+    .main-content {
+        padding: 95px 10px 20px;
+    }
+
+    .welcome-banner {
+        padding: 20px;
+    }
+
+    .dashboard-section {
+        padding: 14px;
+    }
+
+    .cancel-button {
+        padding: 10px 15px;
+        margin-left: 5px;
+    }
+}

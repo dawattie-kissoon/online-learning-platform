@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Course Details | Online Learning Platform</title>
+  <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+  <h1>Course Saved Successfully!</h1>
+
+  <div class="course-card">
+    <h2 th:text="${course.title}"></h2>
+    <p th:text="${course.description}"></p>
+
+    <p>Instructor:
+      <span th:text="${course.instructor}"></span>
+    </p>
+
+    <p>Category:
+      <span th:text="${course.category}"></span>
+    </p>
+
+    <p>Difficulty:
+      <span th:text="${course.difficulty}"></span>
+    </p>
+
+    <p>Duration:
+      <span th:text="${course.duration}"></span> hours
+    </p>
+  </div>
+
+  <a th:href="@{/courses}">Back to My Courses</a>
+
+</main>
+
+</body>
+</html>

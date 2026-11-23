@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+
+<div th:fragment="sidebar" class="sidebar" id="mainSidebar">
+
+    <div class="sidebar-header">
+        <button type="button"
+                class="sidebar-toggle"
+                id="sidebarToggle"
+                aria-label="Collapse navigation">
+            ☰
+        </button>
+        <span class="sidebar-title">Navigation</span>
+    </div>
+
+    <nav>
+        <a th:href="@{/}" class="nav-link"
+           th:classappend="${activePage == 'dashboard'} ? ' active' : ''"
+           title="Dashboard">
+            <span class="nav-icon">⌂</span>
+            <span class="nav-label">Dashboard</span>
+        </a>
+
+        <a th:href="@{/courses}" class="nav-link"
+           th:classappend="${activePage == 'courses'} ? ' active' : ''"
+           title="My Courses">
+            <span class="nav-icon">▣</span>
+            <span class="nav-label">My Courses</span>
+        </a>
+
+        <a th:href="@{/schedule}" class="nav-link"
+           th:classappend="${activePage == 'schedule'} ? ' active' : ''"
+           title="Schedule">
+            <span class="nav-icon">▦</span>
+            <span class="nav-label">Schedule</span>
+        </a>
+
+        <a th:href="@{/notifications}" class="nav-link"
+           th:classappend="${activePage == 'notifications'} ? ' active' : ''"
+           title="Notifications">
+            <span class="nav-icon">♢</span>
+            <span class="nav-label">Notifications</span>
+        </a>
+
+        <a th:href="@{/messages}" class="nav-link"
+           th:classappend="${activePage == 'messages'} ? ' active' : ''"
+           title="Messages">
+            <span class="nav-icon">✉</span>
+            <span class="nav-label">Messages</span>
+        </a>
+
+        <a th:href="@{/settings}" class="nav-link"
+           th:classappend="${activePage == 'settings'} ? ' active' : ''"
+           title="Settings">
+            <span class="nav-icon">⚙</span>
+            <span class="nav-label">Settings</span>
+        </a>
+
+        <a th:href="@{/}" class="nav-link" title="Log Out">
+            <span class="nav-icon">↪</span>
+            <span class="nav-label">Log Out</span>
+        </a>
+    </nav>
+
+    <script>
+        const toggleButton = document.getElementById("sidebarToggle");
+
+        toggleButton.addEventListener("click", function () {
+            document.body.classList.toggle("sidebar-collapsed");
+        });
+    </script>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Dashboard | Online Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content container-fluid">
+
+    <div class="p-4 rounded-3 mb-4" style="background-color:#e8f1fc;">
+        <h1 class="fw-bold mb-2">Welcome Back!</h1>
+        <p class="text-secondary mb-0">
+            Continue learning and keep track of your progress.
+        </p>
+    </div>
+
+    <div class="row g-4">
+
+        <!-- Left Column -->
+        <div class="col-lg-8">
+
+            <section class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 fw-bold mb-0">My Courses</h2>
+                        <a th:href="@{/courses}" class="btn btn-outline-primary btn-sm">
+                            View All
+                        </a>
+                    </div>
+
+                    <div th:if="${#lists.isEmpty(courses)}"
+                         class="alert alert-light border">
+                        You haven't added any courses yet.
+                    </div>
+
+                    <div class="row g-3">
+                        <div class="col-12 col-md-6"
+                             th:each="course : ${courses}">
+                            <div class="card h-100 border">
+                                <div class="card-body">
+                                    <h3 class="h6 fw-bold text-primary"
+                                        th:text="${course.title}"></h3>
+                                    <p class="text-secondary small"
+                                       th:text="${course.description}"></p>
+                                    <p class="small mb-0">
+                                        <strong>Instructor:</strong>
+                                        <span th:text="${course.instructor}"></span>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+
+            <section class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3">Upcoming Assignments</h2>
+                    <p class="text-secondary mb-0">
+                        Your upcoming assignments will appear here.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- Right Column -->
+        <div class="col-lg-4">
+
+            <!-- Interactive Calendar -->
+            <section class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-3">
+
+                    <h2 class="h5 fw-bold mb-3">Calendar</h2>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+
+                        <button type="button" id="previousMonth"
+                                class="btn btn-outline-primary btn-sm">
+                            &#8592;
+                        </button>
+
+                        <h3 class="h6 fw-bold mb-0" id="monthYear"></h3>
+
+                        <button type="button" id="nextMonth"
+                                class="btn btn-outline-primary btn-sm">
+                            &#8594;
+                        </button>
+
+                    </div>
+
+                    <div class="text-center mb-3">
+                        <button type="button" id="todayButton"
+                                class="btn btn-outline-secondary btn-sm">
+                            Today
+                        </button>
+                    </div>
+
+                    <div class="calendar-grid mb-3" id="calendarGrid"></div>
+
+                    <hr>
+
+                    <h3 class="h6 fw-bold" id="selectedDate"></h3>
+
+                    <div id="eventList" class="mb-3">
+                        <p class="text-secondary small">
+                            Select a date to view its events.
+                        </p>
+                    </div>
+
+                    <label for="eventInput" class="form-label fw-semibold">
+                        Add an Event
+                    </label>
+
+                    <input type="text"
+                           id="eventInput"
+                           class="form-control mb-2"
+                           placeholder="Enter an event or assignment">
+
+                    <button type="button" id="addEventButton"
+                            class="btn btn-primary w-100">
+                        Add Event
+                    </button>
+
+                </div>
+            </section>
+
+            <!-- Quick Links -->
+            <section class="card shadow-sm border-0 mb-4">
+                <div class="card-body p-4">
+                    <h2 class="h5 fw-bold mb-3">Quick Links</h2>
+
+                    <a th:href="@{/courses/new}"
+                       class="btn btn-primary w-100">
+                        Create New Course
+                    </a>
+
+                    <a th:href="@{/courses}"
+                       class="btn btn-outline-primary w-100 mt-2">
+                        View My Courses
+                    </a>
+                </div>
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
+
+<style>
+    .calendar-grid {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 4px;
+        text-align: center;
+    }
+
+    .calendar-day {
+        padding: 8px 2px;
+        font-size: 13px;
+        border: none;
+        border-radius: 6px;
+        background: transparent;
+        color: #333;
+        cursor: pointer;
+    }
+
+    .calendar-day:hover {
+        background-color: #e8f1fc;
+    }
+
+    .calendar-day.selected {
+        background-color: #2563a6;
+        color: white;
+    }
+
+    .calendar-day.today {
+        outline: 2px solid #2563a6;
+        outline-offset: -2px;
+    }
+
+    .calendar-weekday {
+        font-size: 12px;
+        font-weight: bold;
+        padding: 7px 0;
+        color: #666;
+    }
+
+    .calendar-day.has-event::after {
+        content: "";
+        display: block;
+        width: 5px;
+        height: 5px;
+        margin: 3px auto 0;
+        border-radius: 50%;
+        background-color: #e09b24;
+    }
+
+    .calendar-day.selected.has-event::after {
+        background-color: white;
+    }
+
+    .calendar-day:focus-visible {
+        outline: 2px solid #2563a6;
+    }
+
+    .event-item {
+        background-color: #f5f7fb;
+        padding: 9px;
+        border-radius: 6px;
+        margin-bottom: 7px;
+        font-size: 13px;
+        overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 400px) {
+        .calendar-day {
+            padding: 7px 1px;
+            font-size: 11px;
+        }
+    }
+</style>
+
+<script>
+    const calendarGrid = document.getElementById("calendarGrid");
+    const monthYear = document.getElementById("monthYear");
+    const selectedDateText = document.getElementById("selectedDate");
+    const eventList = document.getElementById("eventList");
+    const eventInput = document.getElementById("eventInput");
+
+    let displayedMonth = new Date();
+    displayedMonth.setDate(1);
+
+    let selectedDate = formatDate(new Date());
+
+    let events = {};
+
+    try {
+        events = JSON.parse(localStorage.getItem("calendarEvents") || "{}");
+    } catch (error) {
+        events = {};
+    }
+
+    function formatDate(date) {
+        const year = date.getFullYear();
+        const month = String(date.getMonth() + 1).padStart(2, "0");
+        const day = String(date.getDate()).padStart(2, "0");
+
+        return year + "-" + month + "-" + day;
+    }
+
+    function renderCalendar() {
+        calendarGrid.innerHTML = "";
+
+        const year = displayedMonth.getFullYear();
+        const month = displayedMonth.getMonth();
+
+        monthYear.textContent = displayedMonth.toLocaleDateString(
+            "en-CA",
+            { month: "long", year: "numeric" }
+        );
+
+        const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        weekdays.forEach(day => {
+            const heading = document.createElement("div");
+            heading.className = "calendar-weekday";
+            heading.textContent = day;
+            calendarGrid.appendChild(heading);
+        });
+
+        const firstDay = new Date(year, month, 1).getDay();
+        const daysInMonth = new Date(year, month + 1, 0).getDate();
+        const today = formatDate(new Date());
+
+        for (let i = 0; i < firstDay; i++) {
+            calendarGrid.appendChild(document.createElement("div"));
+        }
+
+        for (let day = 1; day <= daysInMonth; day++) {
+            const date = formatDate(new Date(year, month, day));
+
+            const button = document.createElement("button");
+            button.type = "button";
+            button.textContent = day;
+            button.className = "calendar-day";
+
+            if (date === today) {
+                button.classList.add("today");
+            }
+
+            if (date === selectedDate) {
+                button.classList.add("selected");
+            }
+
+            if (events[date] && events[date].length > 0) {
+                button.classList.add("has-event");
+            }
+
+            button.addEventListener("click", () => {
+                selectedDate = date;
+                renderCalendar();
+                renderEvents();
+            });
+
+            calendarGrid.appendChild(button);
+        }
+    }
+
+    function renderEvents() {
+        const date = new Date(selectedDate + "T12:00:00");
+
+        selectedDateText.textContent = date.toLocaleDateString(
+            "en-CA",
+            {
+                weekday: "long",
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            }
+        );
+
+        eventList.innerHTML = "";
+
+        const dayEvents = events[selectedDate] || [];
+
+        if (dayEvents.length === 0) {
+            const message = document.createElement("p");
+            message.className = "text-secondary small";
+            message.textContent = "No events for this date yet.";
+            eventList.appendChild(message);
+            return;
+        }
+
+        dayEvents.forEach((event, index) => {
+            const item = document.createElement("div");
+            item.className = "event-item d-flex justify-content-between align-items-center gap-2";
+
+            const eventName = document.createElement("span");
+            eventName.textContent = event;
+
+            const removeButton = document.createElement("button");
+            removeButton.type = "button";
+            removeButton.className = "btn btn-sm btn-outline-danger";
+            removeButton.textContent = "Remove";
+
+            removeButton.addEventListener("click", () => {
+                events[selectedDate].splice(index, 1);
+
+                if (events[selectedDate].length === 0) {
+                    delete events[selectedDate];
+                }
+
+                saveEvents();
+                renderCalendar();
+                renderEvents();
+            });
+
+            item.appendChild(eventName);
+            item.appendChild(removeButton);
+            eventList.appendChild(item);
+        });
+    }
+
+    function saveEvents() {
+        localStorage.setItem("calendarEvents", JSON.stringify(events));
+    }
+
+    document.getElementById("previousMonth").addEventListener("click", () => {
+        displayedMonth.setMonth(displayedMonth.getMonth() - 1);
+        renderCalendar();
+    });
+
+    document.getElementById("nextMonth").addEventListener("click", () => {
+        displayedMonth.setMonth(displayedMonth.getMonth() + 1);
+        renderCalendar();
+    });
+
+    document.getElementById("todayButton").addEventListener("click", () => {
+        const today = new Date();
+        displayedMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+        selectedDate = formatDate(today);
+        renderCalendar();
+        renderEvents();
+    });
+
+    document.getElementById("addEventButton").addEventListener("click", () => {
+        const eventName = eventInput.value.trim();
+
+        if (eventName === "") {
+            alert("Please enter an event name.");
+            return;
+        }
+
+        if (!events[selectedDate]) {
+            events[selectedDate] = [];
+        }
+
+        events[selectedDate].push(eventName);
+
+        saveEvents();
+        eventInput.value = "";
+
+        renderCalendar();
+        renderEvents();
+    });
+
+    renderCalendar();
+    renderEvents();
+</script>
+
+</body>
+</html>

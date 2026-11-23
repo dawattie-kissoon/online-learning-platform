@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Courses | Online Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content container-fluid">
+
+    <div class="mb-4">
+        <h1 class="fw-bold">My Courses</h1>
+        <p class="text-secondary">Explore and manage your learning courses.</p>
+
+        <a th:href="@{/courses/new}" class="btn btn-primary mt-2">
+            Create New Course
+        </a>
+    </div>
+
+    <!-- Filters -->
+    <section class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+
+            <h2 class="h5 fw-bold mb-3">Search and Filter Courses</h2>
+
+            <form th:action="@{/courses}" method="get">
+
+                <div class="row g-3">
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Category</label>
+                        <select name="category" class="form-select">
+                            <option value="">All Categories</option>
+                            <option value="Programming"
+                                    th:selected="${category == 'Programming'}">
+                                Programming
+                            </option>
+                            <option value="Design"
+                                    th:selected="${category == 'Design'}">
+                                Design
+                            </option>
+                            <option value="Business"
+                                    th:selected="${category == 'Business'}">
+                                Business
+                            </option>
+                            <option value="Technology"
+                                    th:selected="${category == 'Technology'}">
+                                Technology
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Difficulty</label>
+                        <select name="difficulty" class="form-select">
+                            <option value="">All Difficulties</option>
+                            <option value="Beginner"
+                                    th:selected="${difficulty == 'Beginner'}">
+                                Beginner
+                            </option>
+                            <option value="Intermediate"
+                                    th:selected="${difficulty == 'Intermediate'}">
+                                Intermediate
+                            </option>
+                            <option value="Advanced"
+                                    th:selected="${difficulty == 'Advanced'}">
+                                Advanced
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Sort By</label>
+                        <select name="sortBy" class="form-select">
+                            <option value="title"
+                                    th:selected="${sortBy == 'title'}">
+                                Course Title
+                            </option>
+                            <option value="duration"
+                                    th:selected="${sortBy == 'duration'}">
+                                Duration
+                            </option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold">Sort Direction</label>
+                        <select name="direction" class="form-select">
+                            <option value="asc"
+                                    th:selected="${direction == 'asc'}">
+                                Ascending
+                            </option>
+                            <option value="desc"
+                                    th:selected="${direction == 'desc'}">
+                                Descending
+                            </option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="mt-4 d-flex flex-wrap gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        Apply Filters
+                    </button>
+
+                    <a th:href="@{/courses}" class="btn btn-outline-secondary">
+                        Clear Filters
+                    </a>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Course List -->
+    <section class="card shadow-sm border-0 mb-4">
+        <div class="card-body p-4">
+
+            <h2 class="h5 fw-bold mb-3">Available Courses</h2>
+
+            <div th:if="${#lists.isEmpty(courses)}"
+                 class="alert alert-light border">
+                No courses found. Try changing your filters.
+            </div>
+
+            <div class="row g-3">
+
+                <div class="col-12 col-lg-6"
+                     th:each="course : ${courses}">
+
+                    <div class="card h-100 border shadow-sm">
+                        <div class="card-body">
+
+                            <h3 class="h5 fw-bold text-primary"
+                                th:text="${course.title}"></h3>
+
+                            <p class="text-secondary"
+                               th:text="${course.description}"></p>
+
+                            <p class="mb-1">
+                                <strong>Instructor:</strong>
+                                <span th:text="${course.instructor}"></span>
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Category:</strong>
+                                <span th:text="${course.category}"></span>
+                            </p>
+
+                            <p class="mb-1">
+                                <strong>Difficulty:</strong>
+                                <span th:text="${course.difficulty}"></span>
+                            </p>
+
+                            <p class="mb-3">
+                                <strong>Duration:</strong>
+                                <span th:text="${course.duration}"></span> hours
+                            </p>
+
+                            <a th:href="@{/courses/{id}(id=${course.id})}"
+                               class="btn btn-outline-primary btn-sm">
+                                View Course Details
+                            </a>
+
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Pagination -->
+            <div th:if="${coursePage.totalPages > 1}"
+                 class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-4">
+
+                <a th:if="${coursePage.hasPrevious()}"
+                   th:href="@{/courses(page=${coursePage.number - 1},
+                        category=${category},
+                        difficulty=${difficulty},
+                        sortBy=${sortBy},
+                        direction=${direction})}"
+                   class="btn btn-outline-primary">
+                    Previous
+                </a>
+
+                <span class="text-secondary">
+                    Page <span th:text="${coursePage.number + 1}"></span>
+                    of <span th:text="${coursePage.totalPages}"></span>
+                </span>
+
+                <a th:if="${coursePage.hasNext()}"
+                   th:href="@{/courses(page=${coursePage.number + 1},
+                        category=${category},
+                        difficulty=${difficulty},
+                        sortBy=${sortBy},
+                        direction=${direction})}"
+                   class="btn btn-outline-primary">
+                    Next
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

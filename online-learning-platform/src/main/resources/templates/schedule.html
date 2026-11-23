@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Schedule | Online Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+    <h1>My Schedule</h1>
+    <p>View and manage your learning schedule.</p>
+
+    <div class="course-card">
+        <h3>Upcoming Learning Activities</h3>
+        <p>Your scheduled classes and activities will appear here.</p>
+    </div>
+</main>
+
+</body>
+</html>
