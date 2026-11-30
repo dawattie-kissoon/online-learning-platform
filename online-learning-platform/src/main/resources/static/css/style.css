@@ -39,20 +39,71 @@ body {
 .navbar-right {
     display: flex;
     align-items: center;
-    gap: 25px;
+    gap: 22px;
 }
 
-.navbar-right input {
-    padding: 10px 15px;
-    border: 1px solid #ddd;
-    border-radius: 6px;
-    width: 240px;
+/* NAVBAR SEARCH */
+.top-navbar .header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    width: 190px;
+    height: 34px;
     margin: 0;
+    padding: 0 10px 0 32px;
+    border: 1px solid #aab6c5;
+    border-radius: 6px;
+    background: white;
 }
 
-.profile {
-    font-weight: bold;
-    color: #444;
+.top-navbar .search-svg {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #52647a;
+    pointer-events: none;
+}
+
+.top-navbar .header-search input[type="search"] {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 12px;
+    box-shadow: none;
+}
+
+/* PROFILE ICON */
+.top-navbar .profile-area {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.top-navbar .profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    border: 1px solid #52647a;
+    border-radius: 50%;
+    color: #52647a;
+    text-decoration: none;
+}
+
+.top-navbar .profile-icon:hover {
+    background: #e8f1fc;
+}
+
+.top-navbar .profile-arrow {
+    display: flex;
+    align-items: center;
+    color: #52647a;
 }
 
 /* SIDEBAR */
@@ -309,7 +360,7 @@ label {
     color: #333;
 }
 
-/* TABLET AND SMALLER SCREENS */
+/* TABLET */
 @media (max-width: 900px) {
     .dashboard-layout {
         grid-template-columns: 1fr;
@@ -323,11 +374,11 @@ label {
     }
 
     .navbar-right {
-        gap: 10px;
+        gap: 12px;
     }
 
-    .navbar-right input {
-        width: 130px;
+    .top-navbar .header-search {
+        width: 150px;
     }
 
     .logo h2 {
@@ -345,8 +396,8 @@ label {
 
 /* SMALL MOBILE */
 @media (max-width: 500px) {
-    .navbar-right input {
-        width: 100px;
+    .top-navbar .header-search {
+        width: 115px;
     }
 
     .navbar-right {

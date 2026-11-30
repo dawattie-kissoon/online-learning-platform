@@ -1,24 +1,65 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Notifications | Online Learning Platform</title>
+
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
+<!-- Reuse the existing navigation bar and sidebar. -->
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
 <main class="main-content">
-    <h1>Notifications</h1>
-    <p>Stay updated with your learning activities.</p>
 
+    <h1>Notifications</h1>
+    <p>Stay updated with your learning activities and important announcements.</p>
+
+    <!-- Main notifications section. -->
     <div class="course-card">
+
         <h3>Your Notifications</h3>
-        <p>You have no new notifications at the moment.</p>
+
+        <hr>
+
+        <!-- Empty state displayed when there are no notifications. -->
+        <div style="text-align: center; padding: 35px 15px;">
+
+            <div style="font-size: 45px; margin-bottom: 15px;">
+                🔔
+            </div>
+
+            <h3>You're all caught up!</h3>
+
+            <p>
+                You currently have no new notifications.
+                Check back later for course updates and announcements.
+            </p>
+
+        </div>
+
     </div>
+
+    <!-- Information about the types of updates users can expect. -->
+    <div class="course-card" style="margin-top: 20px;">
+
+        <h3>What you'll find here</h3>
+
+        <ul>
+            <li>Course announcements and updates</li>
+            <li>Important learning reminders</li>
+            <li>Schedule and activity updates</li>
+            <li>Messages and platform announcements</li>
+        </ul>
+
+    </div>
+
 </main>
 
 </body>

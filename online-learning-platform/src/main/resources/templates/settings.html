@@ -1,24 +1,140 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Settings | Online Learning Platform</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
+
 <body>
 
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
 <main class="main-content">
-    <h1>Settings</h1>
-    <p>Manage your account preferences.</p>
 
-    <div class="course-card">
-        <h3>Account Settings</h3>
-        <p>Your account preferences will appear here.</p>
+    <h1>Settings</h1>
+    <p>Manage your account information and security preferences.</p>
+
+    <!-- Success and error messages. -->
+    <div th:if="${successMessage}" class="course-card"
+         style="color: green; margin-bottom: 20px;">
+        <p th:text="${successMessage}"></p>
     </div>
+
+    <div th:if="${errorMessage}" class="course-card"
+         style="color: red; margin-bottom: 20px;">
+        <p th:text="${errorMessage}"></p>
+    </div>
+
+    <div th:if="${infoMessage}" class="course-card"
+         style="margin-bottom: 20px;">
+        <p th:text="${infoMessage}"></p>
+    </div>
+
+    <!-- Edit profile form. -->
+    <div class="course-card">
+
+        <h3>👤 Edit Profile</h3>
+        <p>Update your personal account information.</p>
+
+        <form th:action="@{/settings/update-profile}" method="post">
+
+            <div style="margin-bottom: 15px;">
+                <label for="fullName">Full Name</label>
+
+                <input type="text"
+                       id="fullName"
+                       name="fullName"
+                       th:value="${user.fullName}"
+                       required
+                       maxlength="100"
+                       style="display: block; width: 100%; padding: 10px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       name="email"
+                       th:value="${user.email}"
+                       required
+                       style="display: block; width: 100%; padding: 10px;">
+            </div>
+
+            <button type="submit" class="btn">
+                Save Profile Changes
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Change password form. -->
+    <div class="course-card" style="margin-top: 20px;">
+
+        <h3>🔒 Change Password</h3>
+        <p>Update your password to keep your account secure.</p>
+
+        <form th:action="@{/settings/change-password}" method="post">
+
+            <div style="margin-bottom: 15px;">
+                <label for="currentPassword">Current Password</label>
+
+                <input type="password"
+                       id="currentPassword"
+                       name="currentPassword"
+                       required
+                       autocomplete="current-password"
+                       style="display: block; width: 100%; padding: 10px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="newPassword">New Password</label>
+
+                <input type="password"
+                       id="newPassword"
+                       name="newPassword"
+                       required
+                       minlength="8"
+                       autocomplete="new-password"
+                       style="display: block; width: 100%; padding: 10px;">
+            </div>
+
+            <div style="margin-bottom: 15px;">
+                <label for="confirmPassword">Confirm New Password</label>
+
+                <input type="password"
+                       id="confirmPassword"
+                       name="confirmPassword"
+                       required
+                       minlength="8"
+                       autocomplete="new-password"
+                       style="display: block; width: 100%; padding: 10px;">
+            </div>
+
+            <button type="submit" class="btn">
+                Update Password
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- Account security information. -->
+    <div class="course-card" style="margin-top: 20px;">
+
+        <h3>🛡️ Account Security</h3>
+
+        <p>Your password is securely encrypted using BCrypt.</p>
+        <p>Keep your login information private.</p>
+
+    </div>
+
 </main>
 
 </body>

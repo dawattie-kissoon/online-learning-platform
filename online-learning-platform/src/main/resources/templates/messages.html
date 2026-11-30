@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
@@ -12,13 +13,95 @@
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
 <main class="main-content">
+
     <h1>Messages</h1>
     <p>Communicate with instructors and other learners.</p>
 
+    <!-- Form for composing and sending a message. -->
     <div class="course-card">
-        <h3>Your Messages</h3>
-        <p>You have no new messages at the moment.</p>
+        <h3>Compose a Message</h3>
+
+        <form th:action="@{/messages}" th:object="${message}" method="post">
+
+            <label for="recipientEmail">Recipient Email</label>
+            <input type="email"
+                   id="recipientEmail"
+                   th:field="*{recipientEmail}"
+                   placeholder="Enter recipient's email"
+                   required>
+
+            <p th:if="${#fields.hasErrors('recipientEmail')}"
+               th:errors="*{recipientEmail}"></p>
+
+            <label for="subject">Subject</label>
+            <input type="text"
+                   id="subject"
+                   th:field="*{subject}"
+                   placeholder="Enter message subject"
+                   required>
+
+            <p th:if="${#fields.hasErrors('subject')}"
+               th:errors="*{subject}"></p>
+
+            <label for="content">Your Message</label>
+            <textarea id="content"
+                      th:field="*{content}"
+                      rows="5"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <p th:if="${#fields.hasErrors('content')}"
+               th:errors="*{content}"></p>
+
+            <button type="submit">Send Message</button>
+
+        </form>
     </div>
+
+    <!-- Display messages received by the logged-in user. -->
+    <div class="course-card">
+        <h3>Received Messages</h3>
+
+        <p th:if="${#lists.isEmpty(receivedMessages)}">
+            You have not received any messages yet.
+        </p>
+
+        <div th:each="msg : ${receivedMessages}">
+            <hr>
+            <h4 th:text="${msg.subject}">Message Subject</h4>
+            <p>
+                <strong>From:</strong>
+                <span th:text="${msg.senderEmail}">Sender</span>
+            </p>
+            <p th:text="${msg.content}">Message content</p>
+            <small th:text="${#temporals.format(msg.sentAt, 'MMM dd, yyyy - hh:mm a')}">
+                Message date
+            </small>
+        </div>
+    </div>
+
+    <!-- Display messages sent by the logged-in user. -->
+    <div class="course-card">
+        <h3>Sent Messages</h3>
+
+        <p th:if="${#lists.isEmpty(sentMessages)}">
+            You have not sent any messages yet.
+        </p>
+
+        <div th:each="msg : ${sentMessages}">
+            <hr>
+            <h4 th:text="${msg.subject}">Message Subject</h4>
+            <p>
+                <strong>To:</strong>
+                <span th:text="${msg.recipientEmail}">Recipient</span>
+            </p>
+            <p th:text="${msg.content}">Message content</p>
+            <small th:text="${#temporals.format(msg.sentAt, 'MMM dd, yyyy - hh:mm a')}">
+                Message date
+            </small>
+        </div>
+    </div>
+
 </main>
 
 </body>
