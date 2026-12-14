@@ -27,11 +27,13 @@
         <!-- Left Column -->
         <div class="col-lg-8">
 
+            <!-- My Courses -->
             <section class="card shadow-sm border-0 mb-4">
                 <div class="card-body p-4">
 
                     <div class="d-flex justify-content-between align-items-center mb-3">
                         <h2 class="h5 fw-bold mb-0">My Courses</h2>
+
                         <a th:href="@{/courses}" class="btn btn-outline-primary btn-sm">
                             View All
                         </a>
@@ -39,36 +41,109 @@
 
                     <div th:if="${#lists.isEmpty(courses)}"
                          class="alert alert-light border">
-                        You haven't added any courses yet.
+                        You haven't enrolled in any courses yet.
+                        <a th:href="@{/courses}">Browse courses</a> to get started!
                     </div>
 
                     <div class="row g-3">
+
                         <div class="col-12 col-md-6"
                              th:each="course : ${courses}">
+
                             <div class="card h-100 border">
                                 <div class="card-body">
+
                                     <h3 class="h6 fw-bold text-primary"
-                                        th:text="${course.title}"></h3>
+                                        th:text="${course.title}">
+                                    </h3>
+
                                     <p class="text-secondary small"
-                                       th:text="${course.description}"></p>
-                                    <p class="small mb-0">
+                                       th:text="${course.description}">
+                                    </p>
+
+                                    <p class="small mb-3">
                                         <strong>Instructor:</strong>
                                         <span th:text="${course.instructor}"></span>
                                     </p>
+
+                                    <a th:href="@{/courses/{id}(id=${course.id})}"
+                                       class="btn btn-outline-primary btn-sm">
+                                        View Course
+                                    </a>
+
                                 </div>
                             </div>
+
                         </div>
+
                     </div>
 
                 </div>
             </section>
 
+            <!-- Upcoming Assignments -->
             <section class="card shadow-sm border-0 mb-4">
                 <div class="card-body p-4">
-                    <h2 class="h5 fw-bold mb-3">Upcoming Assignments</h2>
-                    <p class="text-secondary mb-0">
-                        Your upcoming assignments will appear here.
-                    </p>
+
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h2 class="h5 fw-bold mb-0">Upcoming Assignments</h2>
+
+                        <span class="badge bg-primary"
+                              th:text="${assignments.size()} + ' Upcoming'">
+                        </span>
+                    </div>
+
+                    <!-- Show available assignments -->
+                    <div th:if="${not #lists.isEmpty(assignments)}">
+
+                        <div th:each="assignment : ${assignments}"
+                             class="border rounded-3 p-3 mb-3">
+
+                            <h3 class="h6 fw-bold text-primary"
+                                th:text="${assignment.title}">
+                            </h3>
+
+                            <p class="text-secondary mb-2"
+                               th:text="${assignment.description}">
+                            </p>
+
+                            <p class="small mb-1">
+                                <strong>Course:</strong>
+                                <span th:text="${assignment.course.title}"></span>
+                            </p>
+
+                            <p class="small mb-0">
+                                <strong>Due Date:</strong>
+                                <span th:text="${#temporals.format(assignment.dueDate, 'MMMM dd, yyyy')}"></span>
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Student with no assignments -->
+                    <div th:if="${#lists.isEmpty(assignments) and !isAdmin}">
+
+                        <p th:if="${#lists.isEmpty(courses)}"
+                           class="text-secondary mb-0">
+                            Enroll in a course to see its assignments here.
+                        </p>
+
+                        <p th:unless="${#lists.isEmpty(courses)}"
+                           class="text-secondary mb-0">
+                            You have no upcoming assignments.
+                        </p>
+
+                    </div>
+
+                    <!-- Admin with no assignments -->
+                    <div th:if="${#lists.isEmpty(assignments) and isAdmin}">
+                        <p class="text-secondary mb-0">
+                            No upcoming assignments to display yet.
+                            Create an assignment for a course to get started.
+                        </p>
+                    </div>
+
                 </div>
             </section>
 
@@ -138,6 +213,7 @@
             <!-- Quick Links -->
             <section class="card shadow-sm border-0 mb-4">
                 <div class="card-body p-4">
+
                     <h2 class="h5 fw-bold mb-3">Quick Links</h2>
 
                     <a th:href="@{/courses/new}"
@@ -149,6 +225,14 @@
                        class="btn btn-outline-primary w-100 mt-2">
                         View My Courses
                     </a>
+
+                    <!-- Only administrators can create assignments -->
+                    <a th:if="${isAdmin}"
+                       th:href="@{/admin/assignments/new}"
+                       class="btn btn-success w-100 mt-2">
+                        Create New Assignment
+                    </a>
+
                 </div>
             </section>
 

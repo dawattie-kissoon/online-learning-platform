@@ -12,24 +12,73 @@
 
 <body>
 
-<!-- Reuse the existing navigation bar and sidebar. -->
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <div th:replace="~{fragments/sidebar :: sidebar}"></div>
 
 <main class="main-content">
 
-    <h1>Notifications</h1>
-    <p>Stay updated with your learning activities and important announcements.</p>
+    <h1>Notifications 🔔</h1>
 
-    <!-- Main notifications section. -->
+    <p>Stay updated with your messages and learning activities.</p>
+
     <div class="course-card">
 
-        <h3>Your Notifications</h3>
+        <div style="display: flex; justify-content: space-between;
+                    align-items: center; flex-wrap: wrap; gap: 10px;">
+
+            <h3>Your Notifications</h3>
+
+            <a th:href="@{/}" class="btn btn-primary">
+                ← Back to Dashboard
+            </a>
+
+        </div>
 
         <hr>
 
-        <!-- Empty state displayed when there are no notifications. -->
-        <div style="text-align: center; padding: 35px 15px;">
+        <!-- Display when notifications exist. -->
+        <div th:if="${not #lists.isEmpty(notifications)}">
+
+            <div th:each="notification : ${notifications}"
+                 style="padding: 18px; margin-bottom: 15px;
+                        border: 1px solid #ddd; border-radius: 10px;
+                        background-color: #f8f9fa;">
+
+                <a th:href="@{/}"
+                   style="text-decoration: none; color: inherit;
+                          display: block;">
+
+                    <h4 style="margin-bottom: 8px;"
+                        th:text="${notification.title}">
+                        New message
+                    </h4>
+
+                    <p th:text="${notification.message}">
+                        You received a new message.
+                    </p>
+
+                    <small style="color: #777;"
+                           th:text="${#temporals.format(
+                               notification.createdAt,
+                               'dd MMM yyyy, hh:mm a')}">
+                        Notification date
+                    </small>
+
+                    <span th:if="${!notification.read}"
+                          style="color: #0d6efd; font-weight: bold;
+                                 margin-left: 10px;">
+                        ● New
+                    </span>
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- Display when there are no notifications. -->
+        <div th:if="${#lists.isEmpty(notifications)}"
+             style="text-align: center; padding: 35px 15px;">
 
             <div style="font-size: 45px; margin-bottom: 15px;">
                 🔔
@@ -38,25 +87,16 @@
             <h3>You're all caught up!</h3>
 
             <p>
-                You currently have no new notifications.
-                Check back later for course updates and announcements.
+                You currently have no notifications.
+                When someone sends you a message,
+                it will appear here.
             </p>
 
+            <a th:href="@{/}" class="btn btn-primary">
+                Return to Dashboard
+            </a>
+
         </div>
-
-    </div>
-
-    <!-- Information about the types of updates users can expect. -->
-    <div class="course-card" style="margin-top: 20px;">
-
-        <h3>What you'll find here</h3>
-
-        <ul>
-            <li>Course announcements and updates</li>
-            <li>Important learning reminders</li>
-            <li>Schedule and activity updates</li>
-            <li>Messages and platform announcements</li>
-        </ul>
 
     </div>
 

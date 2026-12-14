@@ -1,0 +1,28 @@
+
+### GET - View all points records
+GET http://localhost:8081/api/points
+
+### POST - Create a new points record
+POST http://localhost:8081/api/points
+Content-Type: application/json
+
+{
+  "studentName": "Alex",
+  "courseName": "Python Programming",
+  "points": 75,
+  "dateAwarded": "2026-12-14"
+}
+
+### PUT - Update points record with ID 6
+PUT http://localhost:8081/api/points/6
+Content-Type: application/json
+
+{
+  "studentName": "Alex",
+  "courseName": "Python Programming",
+  "points": 100,
+  "dateAwarded": "2026-12-14"
+}
+
+### DELETE - Delete points record with ID 6
+DELETE http://localhost:8081/api/points/6

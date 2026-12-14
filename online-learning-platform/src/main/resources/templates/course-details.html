@@ -14,30 +14,78 @@
 
 <main class="main-content">
 
-  <h1>Course Saved Successfully!</h1>
+  <h1>Course Details</h1>
 
   <div class="course-card">
     <h2 th:text="${course.title}"></h2>
     <p th:text="${course.description}"></p>
 
-    <p>Instructor:
+    <p>
+      Instructor:
       <span th:text="${course.instructor}"></span>
     </p>
 
-    <p>Category:
+    <p>
+      Category:
       <span th:text="${course.category}"></span>
     </p>
 
-    <p>Difficulty:
+    <p>
+      Difficulty:
       <span th:text="${course.difficulty}"></span>
     </p>
 
-    <p>Duration:
+    <p>
+      Duration:
       <span th:text="${course.duration}"></span> hours
     </p>
   </div>
 
-  <a th:href="@{/courses}">Back to My Courses</a>
+  <!-- Enrollment success message -->
+  <div th:if="${enrolled}" class="alert alert-success">
+    You have successfully enrolled in this course!
+  </div>
+
+  <!-- Student enrollment button -->
+  <div th:if="${isStudent and !alreadyEnrolled}">
+    <form th:action="@{/enroll/{id}(id=${course.id})}"
+          method="post">
+      <button type="submit" class="btn btn-primary">
+        Enroll in Course
+      </button>
+    </form>
+  </div>
+
+  <!-- Already enrolled message -->
+  <div th:if="${isStudent and alreadyEnrolled}"
+       class="alert alert-success">
+    You are already enrolled in this course!
+  </div>
+
+  <!-- Course completion and points -->
+  <div th:if="${isStudent and alreadyEnrolled}">
+
+    <div th:if="${pointsAwarded}" class="alert alert-success">
+      Congratulations! You completed this course and earned 50 points!
+    </div>
+
+    <div th:if="${pointsError}" class="alert alert-warning">
+      Points could not be awarded because the leaderboard service
+      is unavailable. Please try again later.
+    </div>
+
+    <form th:action="@{/complete-course/{id}(id=${course.id})}"
+          method="post">
+      <button type="submit" class="btn btn-primary">
+        Complete Course &amp; Earn 50 Points
+      </button>
+    </form>
+
+  </div>
+
+  <br>
+
+  <a th:href="@{/courses}">Back to Courses</a>
 
 </main>
 

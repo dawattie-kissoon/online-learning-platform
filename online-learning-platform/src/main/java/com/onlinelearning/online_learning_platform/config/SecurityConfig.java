@@ -31,7 +31,8 @@ public class SecurityConfig {
                                 "/h2-console", "/h2-console/**"
                         ).permitAll()
                         .requestMatchers("/admin/**").hasRole("ADMIN")
-                        .requestMatchers(HttpMethod.DELETE, "/courses/**").hasRole("ADMIN")
+                        .requestMatchers(HttpMethod.DELETE, "/courses/**")
+                        .hasRole("ADMIN")
                         .requestMatchers(HttpMethod.POST, "/courses/**")
                         .hasAnyRole("INSTRUCTOR", "ADMIN")
                         .requestMatchers("/courses/new", "/courses/*/edit")
@@ -46,7 +47,7 @@ public class SecurityConfig {
                 )
                 .logout(logout -> logout
                         .logoutUrl("/logout")
-                        .logoutSuccessUrl("/login?logout")
+                        .logoutSuccessUrl("/login")
                         .invalidateHttpSession(true)
                         .clearAuthentication(true)
                         .deleteCookies("JSESSIONID")

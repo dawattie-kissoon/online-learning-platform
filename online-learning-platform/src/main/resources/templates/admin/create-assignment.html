@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Create Assignment | Online Learning Platform</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+<div th:replace="~{fragments/sidebar :: sidebar}"></div>
+
+<main class="main-content">
+
+    <h1>Create New Assignment</h1>
+    <p>Create an assignment and select the course it belongs to.</p>
+
+    <div th:if="${param.success}" class="alert alert-success">
+        Assignment created successfully!
+    </div>
+
+    <div class="course-card">
+
+        <form th:action="@{/admin/assignments}"
+              th:object="${assignmentForm}"
+              method="post">
+
+            <div>
+                <label for="title">Assignment Title</label>
+                <input type="text"
+                       id="title"
+                       th:field="*{title}"
+                       placeholder="Enter assignment title"
+                       required>
+
+                <p th:if="${#fields.hasErrors('title')}"
+                   th:errors="*{title}"></p>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="description">Description</label>
+                <textarea id="description"
+                          th:field="*{description}"
+                          rows="5"
+                          placeholder="Enter assignment instructions"
+                          required></textarea>
+
+                <p th:if="${#fields.hasErrors('description')}"
+                   th:errors="*{description}"></p>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="dueDate">Due Date</label>
+                <input type="date"
+                       id="dueDate"
+                       th:field="*{dueDate}"
+                       required>
+
+                <p th:if="${#fields.hasErrors('dueDate')}"
+                   th:errors="*{dueDate}"></p>
+            </div>
+
+            <br>
+
+            <div>
+                <label for="courseId">Select Course</label>
+
+                <select id="courseId"
+                        th:field="*{courseId}"
+                        required>
+
+                    <option value="">-- Choose a Course --</option>
+
+                    <option th:each="course : ${courses}"
+                            th:value="${course.id}"
+                            th:text="${course.title}">
+                    </option>
+
+                </select>
+
+                <p th:if="${#fields.hasErrors('courseId')}"
+                   th:errors="*{courseId}"></p>
+            </div>
+
+            <br>
+
+            <button type="submit" class="btn btn-primary">
+                Create Assignment
+            </button>
+
+        </form>
+
+    </div>
+
+    <br>
+
+    <a th:href="@{/}">Back to Dashboard</a>
+
+</main>
+
+</body>
+</html>

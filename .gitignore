@@ -1,3 +1,15 @@
-﻿.idea/
+﻿
+.idea/
+**/.idea/
+
 target/
 **/target/
+
+data/
+**/data/
+
+*.mv.db
+*.trace.db
+*.lock.db
+
+*.log
