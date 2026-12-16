@@ -17,7 +17,7 @@ public class PointsLeaderboardClientService {
 
     private final RestTemplate restTemplate;
 
-    @Value("${points.service.url:http://localhost:8081}")
+    @Value("${points.service.url:http://localhost:8080}")
     private String pointsServiceUrl;
 
     private boolean serviceAvailable = true;
